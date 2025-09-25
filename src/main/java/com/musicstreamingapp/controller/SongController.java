@@ -21,6 +21,7 @@ public class SongController {
     public ResponseEntity<Song> addSong(@Valid @RequestBody Song song) {
         return ResponseEntity.ok(songService.addSong(song));
     }
+    
 
     @PutMapping("/{id}")
     public ResponseEntity<Song> updateSong(@PathVariable Long id, @Valid @RequestBody Song song) {
@@ -49,4 +50,9 @@ public class SongController {
     public ResponseEntity<List<Song>> getRecommendedSongs(@RequestParam String genre) {
         return ResponseEntity.ok(songService.getRecommendedSongs(genre));
     }
+    @GetMapping
+    public ResponseEntity<List<Song>> getAllSongs() {
+        return ResponseEntity.ok(songService.getAllSongs());
+}
+
 }

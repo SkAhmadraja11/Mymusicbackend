@@ -27,12 +27,16 @@ public class UserService {
     }
 
     public User loginUser(String username, String password) {
-        User user = userRepository.findByUsername(username);
-        if (user == null || !user.getPassword().equals(password)) {
-            throw new IllegalArgumentException("Invalid credentials");
-        }
-        return user;
+    User user = userRepository.findByUsername(username);
+    if (user == null) {
+        throw new RuntimeException("User not found");
     }
+    if (!user.getPassword().equals(password)) {
+        throw new RuntimeException("Invalid credentials");
+    }
+    return user;
+}
+
 
     public User updateProfile(Long id, @Valid User updatedUser) {
         User user = userRepository.findById(id)

@@ -20,6 +20,7 @@ public class SongService {
     public Song addSong(@Valid Song song) {
         return songRepository.save(song);
     }
+    
 
     public Song updateSong(Long id, @Valid Song updatedSong) {
         Song song = songRepository.findById(id)
@@ -59,4 +60,8 @@ public class SongService {
     public List<Song> getRecommendedSongs(String genre) {
         return songRepository.findByGenre(genre);
     }
+    public List<Song> getAllSongs() {
+    return songRepository.findAll();
+}
+
 }
